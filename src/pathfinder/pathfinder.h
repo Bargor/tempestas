@@ -13,7 +13,7 @@ class pathfinder {
 public:
     pathfinder(ecs::registry& registry, uint32_t seed);
 
-    session new_session(ecs::registry& registry);
+    session new_session();
     session load_session();
     void save_session();
     void close_session();

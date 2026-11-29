@@ -51,24 +51,32 @@ struct hp {
     uint32_t temp;
 };
 
-struct skills {
-    int32_t acrobatics;
-    int32_t arcana;
-    int32_t athletics;
-    int32_t crafting;
-    int32_t deception;
-    int32_t diplomacy;
-    int32_t intimidation;
-    int32_t investigation;
-    int32_t medicine;
-    int32_t nature;
-    int32_t occultism;
-    int32_t performance;
-    int32_t religion;
-    int32_t society;
-    int32_t stealth;
-    int32_t survival;
-    int32_t thievery;
+struct skill {
+    proficency_rank proficiency;
+    int32_t ability_modifier;
+    int32_t bonus;
 };
+
+struct skills {
+    skill acrobatics;
+    skill arcana;
+    skill athletics;
+    skill crafting;
+    skill deception;
+    skill diplomacy;
+    skill intimidation;
+    skill investigation;
+    skill medicine;
+    skill nature;
+    skill occultism;
+    skill performance;
+    skill religion;
+    skill society;
+    skill stealth;
+    skill survival;
+    skill thievery;
+};
+
+using speed = uint32_t;
 
 } // namespace tst::pathfinder

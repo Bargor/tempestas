@@ -19,8 +19,7 @@ public:
     using MaskType = typename std::underlying_type<BitType>::type;
 
     // constructors
-    constexpr flags() noexcept : m_mask(0) {
-    }
+    constexpr flags() noexcept = default;
 
     constexpr flags(BitType bit) noexcept : m_mask(static_cast<MaskType>(bit)) {
     }
@@ -80,7 +79,7 @@ public:
     }
 
 private:
-    MaskType m_mask;
+    MaskType m_mask = 0;
 };
 
 // bitwise operators

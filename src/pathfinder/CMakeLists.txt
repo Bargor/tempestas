@@ -2,6 +2,7 @@ set(PATHFINDER_SOURCES
     encounter/encounter.cpp
     encounter/turn_system.cpp
     util/dice_roller.cpp
+    component_factory.cpp
     event_log.cpp
     game_state.cpp
     pathfinder.cpp
@@ -15,6 +16,7 @@ set(PATHFINDER_HEADERS
     encounter/encounter.h
     encounter/turn_system.h
     util/dice_roller.h
+    component_factory.h
     event_log.h
     game_event.h
     game_state.h

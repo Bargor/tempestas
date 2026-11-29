@@ -1,5 +1,6 @@
 #pragma once
 
+#include "component_factory.h"
 #include "encounter/encounter.h"
 #include "game_state.h"
 
@@ -40,6 +41,7 @@ public:
 
 private:
     ecs::registry& m_registry;
+    component_factory m_component_factory;
     dice_roller& m_roller;
 
     game_state m_game_state;
