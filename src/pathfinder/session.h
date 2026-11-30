@@ -23,6 +23,12 @@ private:
     session(ecs::registry& registry, dice_roller& roller);
 
 public:
+    enum class play_mode {
+        encounter,
+        exploration,
+        downtime,
+    };
+
     static session new_session(ecs::registry& registry, dice_roller& roller) {
         return session(registry, roller);
     }
@@ -39,13 +45,18 @@ public:
 
     void close_session();
 
+    void start_encounter();
+
 private:
     ecs::registry& m_registry;
-    component_factory m_component_factory;
     dice_roller& m_roller;
 
     game_state m_game_state;
+    component_factory m_component_factory;
+
     encounter_system m_encounter_system;
+
+    play_mode m_play_mode = play_mode::exploration;
 };
 
 } // namespace tst::pathfinder

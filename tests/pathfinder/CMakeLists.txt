@@ -1,5 +1,10 @@
 set(PATHFINDER_TEST_SOURCES
+    component_factory_test.cpp
     dice_roller_test.cpp
+    encounter_test.cpp
+    game_state_test.cpp
+    session_test.cpp
+    transaction_test.cpp
     turn_system_test.cpp
 )
 

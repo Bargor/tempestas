@@ -1,11 +1,12 @@
 #include "turn_system.h"
+
 #include "util/dice_roller.h"
 
 #include <assert.h>
 
 namespace tst::pathfinder {
 
-turn_system::turn_system(ecs::sparse_set<perception>& perception_set, dice_roller& roller)
+turn_system::turn_system(ecs::sparse_set<perception_data>& perception_set, dice_roller& roller)
     : m_perception_set(perception_set), m_roller(roller), m_current_index(0) {
 }
 

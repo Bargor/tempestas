@@ -10,12 +10,12 @@ pathfinder::pathfinder(ecs::registry& registry, uint32_t seed) : m_registry(regi
 }
 
 void pathfinder::register_components() {
-    m_registry.register_component<stats>();
-    m_registry.register_component<perception>();
-    m_registry.register_component<hp>();
-    m_registry.register_component<skills>();
-    m_registry.register_component<language_flags>();
-    m_registry.register_component<speed>();
+    m_registry.register_component<ability_data>();
+    m_registry.register_component<perception_data>();
+    m_registry.register_component<hp_data>();
+    m_registry.register_component<skills_data>();
+    m_registry.register_component<language_data>();
+    m_registry.register_component<speed_data>();
 }
 
 session pathfinder::new_session() {

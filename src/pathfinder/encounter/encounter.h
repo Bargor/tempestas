@@ -9,7 +9,7 @@ class dice_roller;
 
 class encounter_system {
 public:
-    encounter_system(game_state& state, dice_roller& roller, ecs::sparse_set<perception>& perception_set);
+    encounter_system(game_state& state, dice_roller& roller, ecs::sparse_set<perception_data>& perception_set);
 
     void start_encounter(std::vector<ecs::entity>& entities);
     void finish_encounter();

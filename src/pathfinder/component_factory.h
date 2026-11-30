@@ -1,9 +1,9 @@
 #pragma once
 
+#include <components/npc_data.h>
+#include <components/player_data.h>
 #include <ecs/entity.h>
 #include <ecs/sparse_set.h>
-#include <components/player_data.h>
-#include <components/npc_data.h>
 
 namespace tst::ecs {
 class registry;
@@ -15,13 +15,14 @@ class game_state;
 
 class component_factory {
 public:
-    component_factory(ecs::registry& registry);
+    component_factory(ecs::registry& registry, game_state& state);
 
-    ecs::entity create_npc(game_state& game_state, const npc_data& data);
-    ecs::entity create_player_character(game_state& game_state, const player_data& data);
+    ecs::entity create_npc(const npc_data& data);
+    ecs::entity create_player_character(const player_data& data);
 
 private:
-    ecs::registry& m_registry;
+    ecs::registry& m_registry; // TODO: Use game_state instead of registry
+    game_state& m_game_state;
 };
 
-}
+} // namespace tst::pathfinder

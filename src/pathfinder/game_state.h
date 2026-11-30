@@ -6,8 +6,6 @@
 
 namespace tst::pathfinder {
 
-
-
 class transaction {
 public:
     transaction(ecs::registry& registry);

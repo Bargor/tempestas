@@ -4,7 +4,7 @@
 
 namespace tst::pathfinder {
 
-encounter_system::encounter_system(game_state& state, dice_roller& roller, ecs::sparse_set<perception>& perception_set)
+encounter_system::encounter_system(game_state& state, dice_roller& roller, ecs::sparse_set<perception_data>& perception_set)
     : m_state(state), m_roller(roller), m_turn_system(perception_set, m_roller) {
 }
 

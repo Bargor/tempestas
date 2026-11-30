@@ -8,15 +8,15 @@
 namespace tst::pathfinder {
 
 struct player_data {
-    stats ability_scores;
-    perception perception_score;
+    ability_data ability_scores;
+    perception_data perception_score;
 
-    language_flags languages;
+    language_data languages;
 
-    uint32_t speed;
-    hp hit_points;
+    speed_data speed;
+    hp_data hit_points;
 
-    skills skills;
+    skills_data skills;
 };
 
 } // namespace tst::pathfinder

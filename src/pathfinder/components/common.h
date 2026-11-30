@@ -27,9 +27,9 @@ enum class language_flag_bits : uint32_t {
     infernal = 0x0200,
 };
 
-using language_flags = core::flags<language_flag_bits>;
+using language_data = core::flags<language_flag_bits>;
 
-struct stats {
+struct ability_data {
     int32_t strength;
     int32_t dexterity;
     int32_t constitution;
@@ -38,45 +38,47 @@ struct stats {
     int32_t charisma;
 };
 
-struct perception {
+struct perception_data {
     int32_t perception;
     proficency_rank rank;
     int32_t wisdom;
     int32_t item_bonus;
 };
 
-struct hp {
+struct hp_data {
     uint32_t current;
     uint32_t max;
     uint32_t temp;
 };
 
-struct skill {
+struct skill_data {
     proficency_rank proficiency;
     int32_t ability_modifier;
     int32_t bonus;
 };
 
-struct skills {
-    skill acrobatics;
-    skill arcana;
-    skill athletics;
-    skill crafting;
-    skill deception;
-    skill diplomacy;
-    skill intimidation;
-    skill investigation;
-    skill medicine;
-    skill nature;
-    skill occultism;
-    skill performance;
-    skill religion;
-    skill society;
-    skill stealth;
-    skill survival;
-    skill thievery;
+struct skills_data {
+    skill_data acrobatics;
+    skill_data arcana;
+    skill_data athletics;
+    skill_data crafting;
+    skill_data deception;
+    skill_data diplomacy;
+    skill_data intimidation;
+    skill_data investigation;
+    skill_data medicine;
+    skill_data nature;
+    skill_data occultism;
+    skill_data performance;
+    skill_data religion;
+    skill_data society;
+    skill_data stealth;
+    skill_data survival;
+    skill_data thievery;
 };
 
-using speed = uint32_t;
+struct speed_data {
+    uint32_t value;
+};
 
 } // namespace tst::pathfinder
