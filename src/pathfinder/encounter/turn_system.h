@@ -2,13 +2,14 @@
 
 #include "components/common.h"
 #include "game_event.h"
-#include "util/dice_roller.h"
 
 #include <ecs/entity.h>
 #include <ecs/sparse_set.h>
 #include <vector>
 
 namespace tst::pathfinder {
+
+class dice_roller;
 
 enum class round_phase {
     round_start,
@@ -41,7 +42,7 @@ public:
     };
 
 public:
-    turn_system(ecs::sparse_set<perception>& perception_set, dice_roller& roller);
+    turn_system(ecs::sparse_set<perception_data>& perception_set, dice_roller& roller);
 
     void roll_initiative(std::vector<ecs::entity>& entities);
     ecs::entity next_turn();
@@ -49,10 +50,12 @@ public:
     const std::vector<initiative_data>& get_initiative_order() const noexcept;
     const phase_data& get_current_phase() const;
 
+    void finish_encounter() noexcept;
+
 private:
     static constexpr size_t m_default_rounds = 10;
 
-    ecs::sparse_set<perception>& m_perception_set;
+    ecs::sparse_set<perception_data>& m_perception_set;
     dice_roller& m_roller;
 
     std::vector<initiative_data> m_initiative_order;

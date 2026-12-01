@@ -11,7 +11,7 @@
 namespace tst::ecs {
 
 template<typename Component>
-concept SparseSetComponent = std::is_trivially_default_constructible_v<Component> &&
+concept SparseSetComponent = std::is_default_constructible_v<Component> &&
     std::is_trivially_copyable_v<Component> &&
     std::is_trivially_destructible_v<Component>;
 
