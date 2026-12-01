@@ -1,8 +1,7 @@
 #pragma once
 
-#include <ecs/entity.h>
-
 #include <cstdint>
+#include <ecs/entity.h>
 #include <variant>
 
 namespace tst::pathfinder {
