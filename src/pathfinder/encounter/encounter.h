@@ -1,11 +1,11 @@
 #pragma once
 
 #include "encounter/turn_system.h"
-#include "game_state.h"
 
 namespace tst::pathfinder {
 
 class dice_roller;
+class game_state;
 
 class encounter_system {
 public:

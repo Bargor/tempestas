@@ -1,5 +1,3 @@
-#pragma once
-
 #include "ecs/registry.h"
 #include "pathfinder/component_factory.h"
 #include "pathfinder/components/npc_data.h"

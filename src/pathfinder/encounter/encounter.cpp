@@ -1,6 +1,7 @@
 #include "encounter.h"
 
 #include "components/common.h"
+#include "game_state.h"
 
 namespace tst::pathfinder {
 

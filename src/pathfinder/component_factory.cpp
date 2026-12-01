@@ -24,6 +24,7 @@ ecs::entity component_factory::create_npc(const npc_data& data) {
 
     const auto result = transaction.commit();
     if (!result) {
+        // TODO: abort transaction handling
     }
     return entity;
 }
@@ -42,6 +43,7 @@ ecs::entity component_factory::create_player_character(const player_data& data) 
 
     const auto result = transaction.commit();
     if (!result) {
+        // TODO: abort transaction handling
     }
     return entity;
 }

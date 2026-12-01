@@ -1,5 +1,7 @@
 #pragma once
 
+#include <ecs/entity.h>
+
 #include <cstdint>
 #include <variant>
 
@@ -10,7 +12,13 @@ struct game_event {
         int32_t damage;
     };
 
-    using payload = std::variant<apply_damage>;
+    struct attack {
+        ecs::entity attacker;
+        ecs::entity target;
+        bool hit;
+    };
+
+    using payload = std::variant<attack, apply_damage>;
 
     payload data{};
     // Assigned by event_processor when the event is queued. Zero means not queued.
