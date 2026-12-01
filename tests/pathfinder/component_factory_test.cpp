@@ -53,8 +53,12 @@ TEST_F(component_factory_test, create_npc) {
         .temp = 10,
     };
 
-    npc_data data{
-        .ability_scores = abilities, .perception_score = p, .languages = languages, .speed = s, .hit_points = hit_points};
+    npc_data data{.ability_scores = abilities,
+                  .perception_score = p,
+                  .languages = languages,
+                  .speed = s,
+                  .hit_points = hit_points,
+                  .skills = {}};
 
     const auto npc_entity = factory.create_npc(data);
 
@@ -96,8 +100,12 @@ TEST_F(component_factory_test, create_player) {
         .temp = 10,
     };
 
-    player_data data{
-        .ability_scores = abilities, .perception_score = p, .languages = languages, .speed = s, .hit_points = hit_points};
+    player_data data{.ability_scores = abilities,
+                     .perception_score = p,
+                     .languages = languages,
+                     .speed = s,
+                     .hit_points = hit_points,
+                     .skills = {}};
 
     const auto npc_entity = factory.create_player_character(data);
 

@@ -15,7 +15,7 @@ public:
     void finish_encounter();
 
 private:
-    game_state& m_state;
+    [[maybe_unused]] game_state& m_state;
     dice_roller& m_roller;
 
     turn_system m_turn_system;

@@ -1,6 +1,5 @@
 #include "components/common.h"
-#include "pathfinder/encounter/encounter.h"
-#include "pathfinder/game_state.h"
+#include "pathfinder/session.h"
 #include "pathfinder/util/dice_roller.h"
 
 #include <gtest/gtest.h>
