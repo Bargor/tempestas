@@ -77,7 +77,7 @@ namespace {
         return extensions;
     }
 
-    std::vector<const char*> get_required_validation_layers(const vk::raii::Context& context) {
+    std::vector<const char*> get_required_validation_layers([[maybe_unused]] const vk::raii::Context& context) {
 #ifndef NDEBUG
         const std::vector<const char*> layers = {"VK_LAYER_KHRONOS_validation"};
 
