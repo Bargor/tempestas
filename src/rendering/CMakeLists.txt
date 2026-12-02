@@ -4,7 +4,6 @@ set(RENDERING_SOURCES
 
 set(RENDERING_HEADERS
     instance.h
-    utils.h
 )
 
 tst_add_library(rendering 

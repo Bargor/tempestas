@@ -1,7 +1,5 @@
 #include "instance.h"
 
-#include "utils.h"
-
 #include <GLFW/glfw3.h>
 #include <core/platform.h>
 #include <cstring>
