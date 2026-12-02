@@ -2,7 +2,6 @@
 #include "application/arg_parser.h"
 #include "device/monitor.h"
 #include "rendering/instance.h"
-#include "rendering/utils.h"
 
 #include <GLFW/glfw3.h>
 #include <cstdlib>

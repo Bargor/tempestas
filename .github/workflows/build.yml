@@ -68,15 +68,17 @@ jobs:
       - name: Check clang-tidy version
         run: clang-tidy-23 --version
 
-      - name: Download Vulkan SDK 1.4.335.0
+      - name: Download Vulkan SDK 1.4.363.1
         run: |
-          wget https://sdk.lunarg.com/sdk/download/1.4.335.0/linux/vulkansdk-linux-x86_64-1.4.335.0.tar.xz
-          tar -xf vulkansdk-linux-x86_64-1.4.335.0.tar.xz
+          wget https://sdk.lunarg.com/sdk/download/1.4.363.1/linux/vulkansdk-linux-x86_64-1.4.363.1.tar.xz
+          tar -xf vulkansdk-linux-x86_64-1.4.363.1.tar.xz
 
       - name: Set Vulkan SDK env
         run: |
-          echo "VULKAN_SDK=$PWD/1.4.335.0/x86_64" >> $GITHUB_ENV
-          echo "PATH=$PWD/1.4.335.0/x86_64/bin:$PATH" >> $GITHUB_ENV
+          SDK="$PWD/1.4.363.1/x86_64"
+          echo "VULKAN_SDK=$SDK" >> "$GITHUB_ENV"
+          echo "PATH=$SDK/bin:$PATH" >> "$GITHUB_ENV"
+          echo "CMAKE_PREFIX_PATH=$SDK:$SDK/lib/VulkanLoader" >> "$GITHUB_ENV"
 
       - name: Configure CMake compilation database
         env:
@@ -136,17 +138,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y wayland-protocols libwayland-dev libxkbcommon-dev libx11-dev xorg-dev xvfb mesa-vulkan-drivers vulkan-tools
 
-      - name: Download Vulkan SDK 1.4.335.0
+      - name: Download Vulkan SDK 1.4.363.1
         run: |
-          wget https://sdk.lunarg.com/sdk/download/1.4.335.0/linux/vulkansdk-linux-x86_64-1.4.335.0.tar.xz
-          tar -xf vulkansdk-linux-x86_64-1.4.335.0.tar.xz
+          wget https://sdk.lunarg.com/sdk/download/1.4.363.1/linux/vulkansdk-linux-x86_64-1.4.363.1.tar.xz
+          tar -xf vulkansdk-linux-x86_64-1.4.363.1.tar.xz
 
       - name: Set Vulkan SDK env
         run: |
-          echo "VULKAN_SDK=$PWD/1.4.335.0/x86_64" >> $GITHUB_ENV
-          echo "PATH=$PWD/1.4.335.0/x86_64/bin:$PATH" >> $GITHUB_ENV
-          echo "LD_LIBRARY_PATH=$PWD/1.4.335.0/x86_64/lib:$LD_LIBRARY_PATH" >> $GITHUB_ENV
-          echo "VK_LAYER_PATH=$PWD/1.4.335.0/x86_64/etc/vulkan/explicit_layer.d" >> $GITHUB_ENV
+          SDK="$PWD/1.4.363.1/x86_64"
+          echo "VULKAN_SDK=$SDK" >> "$GITHUB_ENV"
+          echo "PATH=$SDK/bin:$PATH" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$SDK/lib/VulkanLoader/lib:$SDK/lib:$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
+          echo "VK_ADD_LAYER_PATH=$SDK/share/vulkan/explicit_layer.d" >> "$GITHUB_ENV"
+          echo "CMAKE_PREFIX_PATH=$SDK:$SDK/lib/VulkanLoader" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_PATH=$SDK/share/pkgconfig:$SDK/lib/pkgconfig" >> "$GITHUB_ENV"
 
       - name: Detect Lavapipe ICD on Linux
         run: |
@@ -224,7 +229,7 @@ jobs:
       - name: Install Vulkan SDK and Lavapipe
         uses: jakoch/install-vulkan-sdk-action@v1
         with:
-          vulkan_version: 1.4.335.0
+          vulkan_version: 1.4.363.1
           install_runtime: true
           install_lavapipe: true
           cache: true
