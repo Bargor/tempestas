@@ -78,6 +78,7 @@ jobs:
           SDK="$PWD/1.4.363.1/x86_64"
           echo "VULKAN_SDK=$SDK" >> "$GITHUB_ENV"
           echo "PATH=$SDK/bin:$PATH" >> "$GITHUB_ENV"
+          echo "CMAKE_PREFIX_PATH=$SDK:$SDK/lib/VulkanLoader" >> "$GITHUB_ENV"
 
       - name: Configure CMake compilation database
         env:
