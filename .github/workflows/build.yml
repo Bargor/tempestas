@@ -75,8 +75,9 @@ jobs:
 
       - name: Set Vulkan SDK env
         run: |
-          echo "VULKAN_SDK=$PWD/1.4.363.1/x86_64" >> $GITHUB_ENV
-          echo "PATH=$PWD/1.4.363.1/x86_64/bin:$PATH" >> $GITHUB_ENV
+          SDK="$PWD/1.4.363.1/x86_64"
+          echo "VULKAN_SDK=$SDK" >> "$GITHUB_ENV"
+          echo "PATH=$SDK/bin:$PATH" >> "$GITHUB_ENV"
 
       - name: Configure CMake compilation database
         env:
@@ -143,10 +144,13 @@ jobs:
 
       - name: Set Vulkan SDK env
         run: |
-          echo "VULKAN_SDK=$PWD/1.4.363.1/x86_64" >> $GITHUB_ENV
-          echo "PATH=$PWD/1.4.363.1/x86_64/bin:$PATH" >> $GITHUB_ENV
-          echo "LD_LIBRARY_PATH=$PWD/1.4.363.1/x86_64/lib:$LD_LIBRARY_PATH" >> $GITHUB_ENV
-          echo "VK_LAYER_PATH=$PWD/1.4.363.1/x86_64/etc/vulkan/explicit_layer.d" >> $GITHUB_ENV
+          SDK="$PWD/1.4.363.1/x86_64"
+          echo "VULKAN_SDK=$SDK" >> "$GITHUB_ENV"
+          echo "PATH=$SDK/bin:$PATH" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$SDK/lib/VulkanLoader/lib:$SDK/lib:$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
+          echo "VK_ADD_LAYER_PATH=$SDK/share/vulkan/explicit_layer.d" >> "$GITHUB_ENV"
+          echo "CMAKE_PREFIX_PATH=$SDK:$SDK/lib/VulkanLoader" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_PATH=$SDK/share/pkgconfig:$SDK/lib/pkgconfig" >> "$GITHUB_ENV"
 
       - name: Detect Lavapipe ICD on Linux
         run: |
