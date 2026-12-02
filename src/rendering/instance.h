@@ -1,7 +1,6 @@
 #pragma once
 
-#include <vector>
-#include <vulkan/vulkan.hpp>
+#include <vulkan/vulkan_raii.hpp>
 
 namespace tst::rendering {
 
@@ -13,7 +12,7 @@ public:
     static const instance& get_instance() noexcept;
 
 public:
-    const vk::UniqueInstance& get_instance_handle() const noexcept {
+    const vk::raii::Instance& get_instance_handle() const noexcept {
         return m_instance;
     }
 
@@ -27,9 +26,13 @@ private:
     void setup_debug_messenger();
 
 private:
-    vk::UniqueInstance m_instance;
+    // Must outlive all Vulkan objects created through it.
+    vk::raii::Context m_context;
+
+    vk::raii::Instance m_instance;
+
 #ifndef NDEBUG
-    vk::UniqueDebugUtilsMessengerEXT m_debug_messenger;
+    vk::raii::DebugUtilsMessengerEXT m_debug_messenger{nullptr};
 #endif
 };
 

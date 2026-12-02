@@ -1,14 +1,12 @@
-#include <vulkan/vulkan.hpp>
-
-VULKAN_HPP_DEFAULT_DISPATCH_LOADER_DYNAMIC_STORAGE
-
 #include "instance.h"
+
 #include "utils.h"
 
 #include <GLFW/glfw3.h>
 #include <core/platform.h>
 #include <cstring>
 #include <fmt/printf.h>
+#include <vector>
 
 namespace tst::rendering {
 
@@ -81,12 +79,12 @@ namespace {
         return extensions;
     }
 
-    std::vector<const char*> get_required_validation_layers() {
+    std::vector<const char*> get_required_validation_layers(const vk::raii::Context& context) {
 #ifndef NDEBUG
         const std::vector<const char*> layers = {"VK_LAYER_KHRONOS_validation"};
 
         // ---- Check availability ----
-        auto result = vk_try(vk::enumerateInstanceLayerProperties());
+        const auto result = context.enumerateInstanceLayerProperties();
 
         if (!result) [[unlikely]] {
             fmt::printf("Failed to enumerate instance layers: %s\n", vk::to_string(result.error()).c_str());
@@ -117,9 +115,7 @@ namespace {
 #endif
     }
 
-    vk::UniqueInstance create_instance() {
-        VULKAN_HPP_DEFAULT_DISPATCHER.init(::vkGetInstanceProcAddr);
-
+    vk::raii::Instance create_instance(const vk::raii::Context& context) {
         vk::ApplicationInfo app_info("Tempestas",              // pApplicationName
                                      VK_MAKE_VERSION(0, 0, 1), // applicationVersion
                                      "Tempest",                // pEngineName
@@ -128,7 +124,7 @@ namespace {
         );
 
         auto extensions = get_required_extensions();
-        auto layers = get_required_validation_layers();
+        auto layers = get_required_validation_layers(context);
 
         for (auto ext : extensions) {
             fmt::printf("Enabled extension: %s\n", ext);
@@ -143,15 +139,11 @@ namespace {
         );
 
         // ---- Create instance ----
-        auto result = vk_try(vk::createInstanceUnique(create_info));
+        auto result = context.createInstance(create_info);
 
         hard_assert(result, "Failed to create Vulkan instance: %s\n", vk::to_string(result.error()).c_str());
 
-        auto instance = std::move(result.value());
-
-        VULKAN_HPP_DEFAULT_DISPATCHER.init(instance.get());
-
-        return instance;
+        return std::move(result.value());
     }
 } // namespace
 
@@ -160,7 +152,7 @@ const instance& instance::get_instance() noexcept {
     return instance;
 }
 
-instance::instance() : m_instance(create_instance()) {
+instance::instance() : m_instance(create_instance(m_context)) {
 #ifndef NDEBUG
     setup_debug_messenger();
 #endif
@@ -168,8 +160,6 @@ instance::instance() : m_instance(create_instance()) {
 
 #ifndef NDEBUG
 void instance::setup_debug_messenger() {
-    vk::PFN_DebugUtilsMessengerCallbackEXT cb = static_cast<vk::PFN_DebugUtilsMessengerCallbackEXT>(debug_callback);
-
     vk::DebugUtilsMessengerCreateInfoEXT create_info({}, // flags
                                                      vk::DebugUtilsMessageSeverityFlagBitsEXT::eWarning |
                                                          vk::DebugUtilsMessageSeverityFlagBitsEXT::eError |
@@ -177,9 +167,9 @@ void instance::setup_debug_messenger() {
                                                      vk::DebugUtilsMessageTypeFlagBitsEXT::eGeneral |
                                                          vk::DebugUtilsMessageTypeFlagBitsEXT::eValidation |
                                                          vk::DebugUtilsMessageTypeFlagBitsEXT::ePerformance,
-                                                     cb);
+                                                     debug_callback);
 
-    auto result = vk_try(m_instance->createDebugUtilsMessengerEXTUnique(create_info));
+    auto result = m_instance.createDebugUtilsMessengerEXT(create_info);
 
     if (!result) [[unlikely]] {
         fmt::printf("Failed to create debug messenger: %s\n", vk::to_string(result.error()).c_str());
