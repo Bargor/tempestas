@@ -1,5 +1,4 @@
 set(APPLICATION_SOURCES
-    application.cpp
     arg_parser.cpp
     window.cpp
     main_window.cpp
@@ -9,7 +8,6 @@ set(APPLICATION_SOURCES
 )
 
 set(APPLICATION_HEADERS
-    application.h
     arg_parser.h
     window.h
     main_window.h
@@ -29,8 +27,6 @@ target_link_libraries(application
     PUBLIC
         tst::core
         tst::device
-        tst::ecs
-        tst::pathfinder
         glfw
         fmt::fmt
 )
