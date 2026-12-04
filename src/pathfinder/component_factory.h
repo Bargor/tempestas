@@ -1,7 +1,8 @@
 #pragma once
 
-#include <components/npc_data.h>
-#include <components/player_data.h>
+#include "components/npc_data.h"
+#include "components/player_data.h"
+
 #include <ecs/entity.h>
 #include <ecs/sparse_set.h>
 

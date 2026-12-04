@@ -1,8 +1,8 @@
 #pragma once
 
-#include "arg_parser.h"
-#include "input_processor.h"
-#include "main_window.h"
+#include "application/arg_parser.h"
+#include "application/input_processor.h"
+#include "application/main_window.h"
 
 #include <ecs/registry.h>
 #include <pathfinder/pathfinder.h>

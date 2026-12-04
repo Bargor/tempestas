@@ -1,4 +1,4 @@
-#include "application/application.h"
+#include "application.h"
 #include "application/arg_parser.h"
 #include "device/monitor.h"
 #include "rendering/instance.h"
