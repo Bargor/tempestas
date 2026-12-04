@@ -1,6 +1,6 @@
-#include <game/application.h>
 #include <application/arg_parser.h>
 #include <device/monitor.h>
+#include <game/application.h>
 #include <gtest/gtest.h>
 
 namespace tst::application {
