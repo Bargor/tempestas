@@ -215,7 +215,7 @@ TEST_F(data_loader_test, find_file_existing_file) {
 
     data_loader loader({m_temp_dir});
 
-    const auto result = loader.find_file(std::string_view{"texture.png"});  
+    const auto result = loader.find_file(std::string_view{"texture.png"});
 
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, file);
@@ -224,7 +224,7 @@ TEST_F(data_loader_test, find_file_existing_file) {
 TEST_F(data_loader_test, find_file_non_existing_file) {
     data_loader loader({m_temp_dir});
 
-    const auto result = loader.find_file(std::string_view{"missing.png"});  
+    const auto result = loader.find_file(std::string_view{"missing.png"});
 
     EXPECT_FALSE(result.has_value());
 }
